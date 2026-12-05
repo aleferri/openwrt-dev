@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=b43-next
+PKG_VERSION:=2026.12.07
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/aleferri/b43-next.git
-PKG_SOURCE_DATE:=2026-12-04
-PKG_SOURCE_VERSION:=1027a141f372726dab47e4c1d1562dca0cb9e51a
-PKG_MIRROR_HASH:=c9151e313b30d218e37ae4629e2faa1c34c05f8b476fa8f126936adf1a25e0cd
+PKG_SOURCE_VERSION:=lcn-support
+PKG_MIRROR_HASH:=skip
 
 PKG_LICENSE:=GPL-2.0-only
 PKG_LICENSE_FILES:=LICENSE
@@ -39,8 +39,8 @@ endef
 
 define KernelPackage/b43-next/description
  b43 out of tree, on the kernel's bcma and ssb: the AC-PHY of the BCM4352
- and BCM4360 and the 802.11n work of b43-next, for the PCIe cards and SoC
- cores b43 drives.
+ and BCM4360, the LCN-PHY of the BCM4313 and the 802.11n work of b43-next,
+ for the PCIe cards and SoC cores b43 drives.
 
  It loads firmware 784.2 from /lib/firmware/b43-784. The AC-PHY files
  (b43-firmware-784-ac) come with it; add the b43-firmware-784 package of
