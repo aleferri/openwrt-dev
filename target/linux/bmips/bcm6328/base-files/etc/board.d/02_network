@@ -11,6 +11,7 @@ arcadyan,ar7516)
 inteno,xg6846)
 	ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan ext1"
 	;;
+adb,a4100n |\
 comtrend,ar-5381u |\
 comtrend,ar-5387un |\
 dlink,dsl-2750b-b1 |\

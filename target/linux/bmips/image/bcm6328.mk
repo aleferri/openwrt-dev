@@ -1,5 +1,17 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+define Device/adb_a4100n
+  $(Device/bcm63xx-cfe)
+  DEVICE_VENDOR := ADB
+  DEVICE_MODEL := P.DG A4100N
+  CHIP_ID := 6328
+  CFE_BOARD_ID := 96328dg2x2
+  FLASH_MB := 8
+  DEVICE_PACKAGES += kmod-b43-next b43-firmware-784-lcn \
+    wpad-basic-mbedtls broadcom-4313-sprom kmod-leds-bcm6328
+endef
+TARGET_DEVICES += adb_a4100n
+
 define Device/arcadyan_ar7516
   $(Device/bcm63xx-cfe)
   DEVICE_VENDOR := Arcadyan
