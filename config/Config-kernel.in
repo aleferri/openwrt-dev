@@ -1663,3 +1663,6 @@ config KERNEL_PREEMPT_RT
 	  require real-time guarantees.
 
 endchoice
+
+source "target/linux/*/Config-kernel.in"
+source "target/linux/*/*/Config-kernel.in"
