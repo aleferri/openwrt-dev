@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+menu "ADB P.DG A4100N: 8 MB SPI NOR, 32 MB RAM"
+	depends on TARGET_bmips_bcm6328_DEVICE_adb_a4100n
+
+config ADB_A4100N_SMALL_FOOTPRINT
+	bool "Defaults of the small flash, low memory targets"
+	default y
+	select SMALL_FLASH
+	select LOW_MEMORY_FOOTPRINT
+	help
+	  The kernel and package defaults of the small_flash and low_mem
+	  targets: -Os kernel, no kallsyms, no PIE, smaller squashfs blocks.
+
+config KERNEL_SMP
+	bool "Run Linux on the second BMIPS4350 thread (SMP)"
+	help
+	  The second thread shares the pipeline and the caches of the first:
+	  without SMP there is no IPI and per-CPU overhead.
+
+config KERNEL_LOG_BUF_SHIFT
+	int "Kernel log buffer size (15 => 32 KB)"
+	depends on KERNEL_PRINTK
+	range 12 25
+	default 15
+
+config KERNEL_BPF_SYSCALL
+	bool "bpf() system call"
+
+config KERNEL_USB_SUPPORT
+	bool "USB support"
+
+config KERNEL_PHY_BCM63XX_USBH
+	bool "BCM63xx USBH PHY"
+
+config KERNEL_PCI_BCM6348
+	bool "BCM6348 PCI host"
+
+config KERNEL_B53_MDIO_DRIVER
+	bool "B53 switches on MDIO"
+
+config KERNEL_B53_SPI_DRIVER
+	bool "B53 switches on SPI"
+
+config KERNEL_MTD_RAW_NAND
+	bool "Raw NAND flash"
+
+config KERNEL_MTD_UBI
+	bool "UBI and UBIFS"
+
+config KERNEL_MTD_CFI
+	bool "CFI parallel NOR flash"
+
+config KERNEL_MTD_JEDECPROBE
+	bool "JEDEC parallel NOR flash"
+
+config KERNEL_MTD_SPLIT_BCM_WFI_FW
+	bool "Broadcom WFI firmware partition parser"
+
+config KERNEL_MTD_SPLIT_UIMAGE_FW
+	bool "uImage firmware partition parser"
+
+config KERNEL_CRYPTO_DEFLATE
+	bool "Deflate compression (crypto API)"
+
+config KERNEL_CRYPTO_LZO
+	bool "LZO compression (crypto API)"
+
+config KERNEL_CRYPTO_ZSTD
+	bool "Zstd compression (crypto API)"
+
+endmenu
