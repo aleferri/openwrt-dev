@@ -69,7 +69,8 @@ PKG_B43_FW784_SOURCE:=$(PKG_B43_FW784_NAME)-$(PKG_B43_FW784_VERSION).tar.bz2
 
 # 784.2 split by PHY type: each package has the files b43-fwsquash.py keeps
 # for its types; ucode13.fw (revision 13 G-PHY and LP-PHY cores) is in the
-# LP-PHY package only
+# LP-PHY package only; the revision 22 initvals of 6.30.163.46 are empty, the
+# DSL-3580L package has them
 B43_FW784_PHYS:=ac ht n lp g lcn
 B43_FW784_TYPES_ac:=AC
 B43_FW784_TYPES_ht:=HT
@@ -78,6 +79,7 @@ B43_FW784_TYPES_lp:=LP
 B43_FW784_TYPES_g:=G,A,AG
 B43_FW784_TYPES_lcn:=LCN,LCN40
 B43_FW784_DROP_g:=ucode13.fw
+B43_FW784_DROP_n:=n0initvals22.fw n0bsinitvals22.fw
 B43_FW784_TITLE_ac:=AC-PHY
 B43_FW784_TITLE_ht:=HT-PHY
 B43_FW784_TITLE_n:=N-PHY
@@ -93,6 +95,20 @@ define Download/b43-784
   HASH:=a07c3b6b277833c7dbe61daa511f908cd66c5e2763eb7a0859abc36cd9335c2d
 endef
 $(eval $(call Download,b43-784))
+endif
+
+PKG_B43_FW784_DSL3580L_DIR:=DSL-3580_EU_1.00_10232013_GPL
+# bzip2, despite the name
+PKG_B43_FW784_DSL3580L_SOURCE:=$(PKG_B43_FW784_DSL3580L_DIR).tar.gz
+PKG_B43_FW784_DSL3580L_OBJECT:=bcmdrivers/broadcom/net/wl/impl14_v07/wlDSL-3580_EU.o_save
+
+ifneq ($(CONFIG_PACKAGE_b43-firmware-784-dsl3580l),)
+define Download/b43-784-dsl3580l
+  FILE:=$(PKG_B43_FW784_DSL3580L_SOURCE)
+  URL:=https://github.com/aleferri/dsl-3580l-sources/releases/download/gpl-release/
+  HASH:=49d3e23961cc9615feebdffeb0719711d46c803ace4f7a4524e22b8b2f900676
+endef
+$(eval $(call Download,b43-784-dsl3580l))
 endif
 
 define KernelPackage/b43
@@ -218,6 +234,32 @@ define B43Firmware784
   endef
 endef
 $(foreach phy,$(B43_FW784_PHYS),$(eval $(call B43Firmware784,$(phy))))
+
+define Package/b43-firmware-784-dsl3580l
+  SECTION:=firmware
+  CATEGORY:=Firmware
+  TITLE:=Broadcom 43xx firmware 784.2, N-PHY core revision 22 (b43-next)
+  URL:=https://github.com/aleferri/dsl-3580l-sources
+endef
+
+define Package/b43-firmware-784-dsl3580l/description
+ Firmware 784.2 of the N-PHY of core revision 22, the BCM6362's integrated
+ WLAN, from the wl driver of the D-Link DSL-3580L GPL release, cut with
+ b43-fwcutter: 6.30.163.46 has no ucode22_mimo and empty revision 22
+ initvals. Installed in /lib/firmware/b43-784 for kmod-b43-next.
+endef
+
+define Package/b43-firmware-784-dsl3580l/install
+	rm -rf $(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l
+	mkdir -p $(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l
+	tar xjf "$(DL_DIR)/$(PKG_B43_FW784_DSL3580L_SOURCE)" -C "$(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l"
+	tar xzf "$(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l/$(PKG_B43_FW784_DSL3580L_DIR)/bcm963xx_.L._consumer.tar.gz" \
+		-C "$(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l" $(PKG_B43_FW784_DSL3580L_OBJECT)
+	b43-fwcutter -w $(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l $(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l/$(PKG_B43_FW784_DSL3580L_OBJECT)
+	b43-fwsquash.py "N" "22" "$(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l/b43"
+	$(INSTALL_DIR) $(1)/lib/firmware/b43-784
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/b43-firmware-784-dsl3580l/b43/*.fw $(1)/lib/firmware/b43-784/
+endef
 
 define KernelPackage/b43/config
 
