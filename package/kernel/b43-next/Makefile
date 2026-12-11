@@ -16,6 +16,7 @@ PKG_BUILD_PARALLEL:=1
 
 B43_NEXT_PHYS_ALL:=g n lp ht lcn lcn40 ac
 PKG_CONFIG_DEPENDS:=CONFIG_B43_NEXT_DFS \
+	CONFIG_B43_NEXT_DEBUG CONFIG_B43_NEXT_CALSTAT \
 	$(foreach phy,$(B43_NEXT_PHYS_ALL),CONFIG_B43_NEXT_PHY_$(call toupper,$(phy)))
 
 STAMP_CONFIGURED_DEPENDS := $(STAGING_DIR)/usr/include/mac80211-backport/backport/autoconf.h
@@ -118,6 +119,21 @@ define KernelPackage/b43-next/config
 		  B1 and the RT-AC68U V3; not a certified radar detector. Without
 		  it, the AC-PHY stays off the radar channels.
 
+	config B43_NEXT_DEBUG
+		bool "debugfs and debug messages"
+		select KERNEL_DEBUG_FS
+		help
+		  Builds the driver's debugfs, in /sys/kernel/debug/b43_next, and
+		  its debug messages.
+
+	config B43_NEXT_CALSTAT
+		bool "Calibration statistics in debugfs"
+		depends on B43_NEXT_DEBUG
+		help
+		  echo 1 > /sys/kernel/debug/b43_next/phy0/cal/enable starts them;
+		  cal/<calibration>/<entry> holds what each calibration sampled,
+		  evaluated, computed and read back.
+
   endif
 endef
 
@@ -138,6 +154,12 @@ ifdef CONFIG_LEDS_TRIGGERS
 endif
 ifdef CONFIG_B43_NEXT_DFS
   PKG_MAKE_FLAGS += B43_NEXT_DFS=y CONFIG_CFG80211_CERTIFICATION_ONUS=y
+endif
+ifdef CONFIG_B43_NEXT_DEBUG
+  PKG_MAKE_FLAGS += B43_NEXT_DEBUG=y
+endif
+ifdef CONFIG_B43_NEXT_CALSTAT
+  PKG_MAKE_FLAGS += B43_NEXT_CALSTAT=y
 endif
 
 # Without B43_NEXT_PHYS the driver builds every family whose bus the kernel
