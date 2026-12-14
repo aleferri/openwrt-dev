@@ -46,8 +46,8 @@ define Device/comtrend_ar-5387un
   CFE_BOARD_ID := 96328A-1441N1
   FLASH_MB := 16
   DEVICE_PACKAGES += $(USB2_PACKAGES) \
-    $(B43_PACKAGES) broadcom-43225-sprom \
-    kmod-leds-bcm6328
+    kmod-b43-next b43-firmware-784-n wpad-basic-mbedtls \
+    broadcom-43225-sprom kmod-leds-bcm6328
 endef
 TARGET_DEVICES += comtrend_ar-5387un
 
