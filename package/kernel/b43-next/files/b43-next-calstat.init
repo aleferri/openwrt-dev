@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+
+# After boot (10) has mounted debugfs and loaded the modules, before network
+# (20) brings the radios up. A start would discard what was collected.
+START=11
+
+boot() {
+	local enable
+
+	for enable in /sys/kernel/debug/b43_next/*/cal/enable; do
+		[ -w "$enable" ] || continue
+		echo 1 > "$enable"
+	done
+}
